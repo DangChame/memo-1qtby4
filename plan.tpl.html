@@ -1,0 +1,1134 @@
+<meta http-equiv="cache-control" content="no-cache, must-revalidate">
+<title>변리사 1차 진도판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#EDF2F3; --card:#FFFFFF; --card2:#F6FAFA; --line:#D6E1E3; --line2:#E7EEEF;
+  --ink:#131A1D; --ink2:#3B4A50; --muted:#6A7D84; --faint:#93A5AB;
+  --accent:#0E5B6B; --accentSoft:#DCEBEE; --onAccent:#F2FAFB;
+  --good:#2C7A57; --goodSoft:#DEEEE7;
+  --warn:#B4552A; --warnSoft:#F6E6DC;
+  --shadow:0 1px 2px rgba(18,38,44,.05), 0 6px 20px rgba(18,38,44,.055);
+  --r:11px;
+  color-scheme:light;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1417; --card:#161F23; --card2:#1B262A; --line:#2A383D; --line2:#223035;
+    --ink:#E3ECEE; --ink2:#B6C6CB; --muted:#8A9DA4; --faint:#6B7E85;
+    --accent:#57B6C8; --accentSoft:#173238; --onAccent:#08181C;
+    --good:#5DBE92; --goodSoft:#16302A;
+    --warn:#E08A56; --warnSoft:#33231A;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1417; --card:#161F23; --card2:#1B262A; --line:#2A383D; --line2:#223035;
+  --ink:#E3ECEE; --ink2:#B6C6CB; --muted:#8A9DA4; --faint:#6B7E85;
+  --accent:#57B6C8; --accentSoft:#173238; --onAccent:#08181C;
+  --good:#5DBE92; --goodSoft:#16302A;
+  --warn:#E08A56; --warnSoft:#33231A;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:14px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Gothic A1","Apple SD Gothic Neo",system-ui,sans-serif; margin:0; text-wrap:balance; letter-spacing:-.01em}
+.wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky; top:0; z-index:20; background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+.hbar{display:flex; align-items:center; gap:16px; height:56px}
+.brand{display:flex; align-items:baseline; gap:9px; margin-right:auto; min-width:0}
+.brand b{font-family:"Gothic A1",sans-serif; font-weight:800; font-size:16px; letter-spacing:-.02em; white-space:nowrap}
+.brand span{color:var(--muted); font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+nav{display:flex; gap:2px}
+nav a{
+  color:var(--muted); text-decoration:none; font-size:12.5px; font-weight:500;
+  padding:6px 11px; border-radius:7px; white-space:nowrap;
+}
+nav a:hover{color:var(--ink); background:var(--card2)}
+nav a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.dday{
+  font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:600;
+  color:var(--accent); background:var(--accentSoft); padding:4px 9px; border-radius:6px; white-space:nowrap;
+}
+
+/* ---------- generic ---------- */
+section{padding:40px 0 4px}
+.shead{display:flex; align-items:baseline; gap:12px; margin-bottom:16px; flex-wrap:wrap}
+.shead h2{font-size:20px; font-weight:800}
+.shead p{margin:0; color:var(--muted); font-size:12.5px}
+.eyebrow{
+  font-size:10.5px; font-weight:600; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--faint); font-family:"IBM Plex Mono",monospace;
+}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.hint{color:var(--muted); font-size:12px; margin:10px 2px 0}
+
+/* ---------- today ---------- */
+.today{display:grid; grid-template-columns:1fr 268px; gap:16px; align-items:start}
+.todayMain{padding:20px 22px 18px}
+.tdate{display:flex; align-items:baseline; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.tdate h1{font-size:26px; font-weight:800}
+.tdate .wd{color:var(--muted); font-size:14px; font-weight:500}
+.tag{font-size:11px; font-weight:600; padding:3px 8px; border-radius:5px; background:var(--accentSoft); color:var(--accent)}
+.tag.rest{background:var(--warnSoft); color:var(--warn)}
+.tag.full{background:var(--goodSoft); color:var(--good)}
+ul.tasks{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px}
+ul.tasks li{display:flex; align-items:flex-start; gap:12px; padding:11px 4px; border-top:1px solid var(--line2)}
+ul.tasks li:first-child{border-top:0}
+.chk{
+  appearance:none; flex:0 0 auto; width:19px; height:19px; margin:2px 0 0; border:1.6px solid var(--faint);
+  border-radius:5px; background:var(--card); cursor:pointer; position:relative; transition:.12s;
+}
+.chk:checked{background:var(--good); border-color:var(--good)}
+.chk:checked::after{
+  content:""; position:absolute; left:5.6px; top:2.2px; width:4.5px; height:9px;
+  border:solid #fff; border-width:0 2px 2px 0; transform:rotate(43deg);
+}
+.tk{flex:1; min-width:0}
+.tk .lbl{font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); font-family:"IBM Plex Mono",monospace}
+.tk .val{font-size:15px; font-weight:600; margin-top:1px; word-break:keep-all}
+.tk .sub{font-size:12px; color:var(--muted); margin-top:2px}
+.tmin{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted); font-weight:500; padding-top:16px; white-space:nowrap}
+li.done{background:var(--goodSoft); border-radius:7px}
+li.done .val{color:var(--good)}
+li.done .tmin,li.done .sub{color:var(--good); opacity:.8}
+
+.todaySide{display:flex; flex-direction:column; gap:12px}
+.stat{padding:15px 17px}
+.stat .k{font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); font-family:"IBM Plex Mono",monospace}
+.stat .v{font-family:"Gothic A1",sans-serif; font-weight:800; font-size:27px; line-height:1.15; margin-top:3px; letter-spacing:-.02em}
+.stat .s{font-size:12px; color:var(--muted); margin-top:2px}
+.mile{padding:14px 17px}
+.mile .k{font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint); font-family:"IBM Plex Mono",monospace; margin-bottom:8px}
+.mrow{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-top:1px solid var(--line2); font-size:12.5px}
+.mrow:first-of-type{border-top:0}
+.mrow b{font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--accent); white-space:nowrap}
+
+/* ---------- progress inputs ---------- */
+.inputs{padding:18px 20px 20px}
+.igrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:12px}
+.fld label{display:block; font-size:11px; font-weight:600; color:var(--muted); margin-bottom:5px}
+.fld .row{display:flex; align-items:center; gap:7px}
+input[type=number],input[type=text],input[type=date],select{
+  width:100%; min-width:0; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;
+  font-size:15px; font-weight:600; color:var(--ink); background:var(--card2);
+  border:1px solid var(--line); border-radius:8px; padding:8px 10px;
+}
+.fld .unit{font-size:12px; color:var(--muted); white-space:nowrap}
+.fld .of{font-size:11px; color:var(--faint); font-family:"IBM Plex Mono",monospace; margin-top:4px}
+.btns{display:flex; gap:9px; margin-top:16px; flex-wrap:wrap; align-items:center}
+button{
+  font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
+  border:1px solid var(--line); background:var(--card2); color:var(--ink);
+  padding:8px 15px; border-radius:8px; transition:.12s;
+}
+button:hover{border-color:var(--accent); color:var(--accent)}
+button.pri{background:var(--accent); border-color:var(--accent); color:var(--onAccent)}
+button.pri:hover{filter:brightness(1.1); color:var(--onAccent)}
+.saveState{font-size:12px; color:var(--muted); margin-left:auto}
+.saveState.ok{color:var(--good)}
+
+/* ---------- tables ---------- */
+.tblwrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--r); background:var(--card); box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; min-width:660px}
+th,td{padding:9px 12px; text-align:left; border-top:1px solid var(--line2); font-size:13px; vertical-align:top}
+thead th{
+  background:var(--card2); border-top:0; border-bottom:1px solid var(--line);
+  font-size:10.5px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--faint);
+  font-family:"IBM Plex Mono",monospace; white-space:nowrap;
+}
+td.num,th.num{text-align:right; font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.d{white-space:nowrap; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:12.5px}
+td.d .wd{color:var(--faint); font-weight:400; font-size:11px; margin-left:3px}
+tr.wkstart td{border-top:1px solid var(--line)}
+tr.past td{color:var(--faint)}
+tr.now{background:var(--accentSoft)}
+tr.now td{border-top-color:transparent}
+tr.now td.d{color:var(--accent)}
+.est{color:var(--faint); font-size:11px}
+.pill{
+  display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600;
+  padding:2px 7px; border-radius:5px; background:var(--accentSoft); color:var(--accent); white-space:nowrap;
+}
+.pill.g{background:var(--goodSoft); color:var(--good)}
+.pill.w{background:var(--warnSoft); color:var(--warn)}
+.legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:11.5px; color:var(--muted)}
+.legend span{display:flex; align-items:center; gap:5px}
+.sw{width:11px; height:11px; border-radius:3px; display:inline-block}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex; gap:3px; margin-bottom:14px; flex-wrap:wrap}
+.tabs button{border-radius:8px; padding:7px 14px; font-size:12.5px; background:transparent; border-color:transparent; color:var(--muted)}
+.tabs button:hover{background:var(--card2); color:var(--ink); border-color:transparent}
+.tabs button[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:var(--onAccent)}
+
+/* ---------- cycle bars ---------- */
+.cyc{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-bottom:16px}
+.cycCard{padding:16px 18px}
+.cycTop{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:3px}
+.cycTop h3{font-size:14.5px; font-weight:700}
+.cycTop .rng{font-size:11px; font-weight:500; color:var(--faint); margin-left:5px}
+.cycTop .pg{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:600; color:var(--good)}
+.bar{height:7px; border-radius:4px; background:var(--line2); overflow:hidden; margin:9px 0 8px}
+.bar i{display:block; height:100%; border-radius:4px; background:var(--good)}
+.cycMeta{display:flex; gap:16px; font-size:11.5px; color:var(--muted); flex-wrap:wrap}
+.cycMeta b{color:var(--ink2); font-family:"IBM Plex Mono",monospace; font-weight:600}
+
+/* ---------- rules ---------- */
+.rules{display:grid; grid-template-columns:repeat(auto-fit,minmax(268px,1fr)); gap:14px}
+.rule{padding:16px 18px}
+.rule h3{font-size:13.5px; font-weight:700; margin-bottom:9px; display:flex; align-items:center; gap:7px}
+.rule h3 .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); flex:0 0 auto}
+.rule ul{margin:0; padding-left:17px; color:var(--ink2)}
+.rule li{font-size:12.5px; margin-bottom:5px}
+.rule li b{color:var(--ink)}
+.rule.warn h3 .dot{background:var(--warn)}
+
+/* ---------- chem quiz ---------- */
+.quizBox{padding:6px 20px 14px}
+.qItem{border-top:1px solid var(--line2); padding:13px 0}
+.qItem:first-child{border-top:0}
+.qTop{display:flex; gap:10px; align-items:baseline}
+.qNo{flex:0 0 auto; font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600;
+  color:var(--faint); min-width:17px; padding-top:2px}
+.qQ{flex:1; font-size:14.5px; font-weight:600; line-height:1.6; word-break:keep-all}
+.qMeta{font-size:10.5px; color:var(--faint); margin:5px 0 0 27px; font-family:"IBM Plex Mono",monospace}
+.qA{margin:9px 0 0 27px; padding:11px 13px; border-radius:8px; background:var(--card2);
+  border:1px solid var(--line2); font-size:13.5px; line-height:1.68; color:var(--ink2); word-break:keep-all}
+.qA[hidden]{display:none}
+.qBtn{margin:8px 0 0 27px; font-size:12px; padding:5px 12px; border-radius:7px}
+.quizBar{display:flex; gap:9px; align-items:center; flex-wrap:wrap; padding:14px 0 4px; border-bottom:1px solid var(--line)}
+.quizBar .rng{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--muted); margin-left:auto}
+
+/* ---------- roadmap ---------- */
+table.road{min-width:820px}
+table.road th:first-child,table.road td:first-child{
+  position:sticky; left:0; background:var(--card); z-index:1; font-weight:600;
+  border-right:1px solid var(--line); min-width:104px}
+table.road thead th:first-child{background:var(--card2); z-index:2}
+table.road td{font-size:12px; line-height:1.55; vertical-align:top}
+table.road td.m{white-space:normal; min-width:150px}
+table.road .h{display:block; font-family:"IBM Plex Mono",monospace; font-size:10.5px;
+  font-weight:600; color:var(--faint); margin-top:3px}
+table.road tr.now td{background:var(--accentSoft)}
+table.road tr.now td:first-child{background:var(--accentSoft)}
+table.road th.now{background:var(--accentSoft); color:var(--accent)}
+table.road tr.sum td{border-top:1px solid var(--line); font-weight:600; background:var(--card2)}
+table.road tr.sum td:first-child{background:var(--card2)}
+.roadTag{display:inline-block; font-size:10px; font-weight:600; padding:1px 5px;
+  border-radius:4px; background:var(--goodSoft); color:var(--good); margin-left:4px}
+
+/* ---------- reader ---------- */
+.reader{padding:20px 24px 24px; max-width:none}
+.reader .rhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line)}
+.reader .rhead b{font-family:"Gothic A1",sans-serif; font-size:17px; font-weight:800}
+.reader .rhead span{color:var(--muted); font-size:12.5px}
+.reader h4{font-family:"Gothic A1",sans-serif; font-size:13.5px; font-weight:700; color:var(--accent);
+  margin:18px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line2)}
+.reader h4:first-child{margin-top:0}
+.reader p{margin:0 0 11px; line-height:1.78; max-width:70ch; word-break:keep-all}
+.reader p.it{position:relative; padding-left:26px}
+.reader p.it>span{display:block}
+.reader p.it>i{position:absolute; left:0; top:0; font-style:normal;
+  font-family:"IBM Plex Mono",monospace; font-size:11px; font-weight:600;
+  color:var(--faint); width:18px; text-align:right; line-height:1.9}
+.reader p.note{color:var(--muted); font-size:12.5px; background:var(--card2); padding:9px 12px; border-radius:7px}
+.reader b{font-weight:600; color:var(--ink)}
+.reader .tw{overflow-x:auto; margin:0 0 12px; border:1px solid var(--line2); border-radius:8px}
+.reader table{min-width:420px; font-size:12.5px}
+.reader td,.reader th{padding:7px 11px; line-height:1.6}
+.reader thead th{position:static; font-size:10px}
+.reader td:first-child{width:34%; color:var(--ink2)}
+.rmiss{color:var(--muted); font-size:13px; padding:8px 0}
+@media (max-width:640px){ .reader{padding:16px 15px 20px} .reader p{line-height:1.8} }
+
+footer{margin-top:52px; border-top:1px solid var(--line); padding:20px 0 40px; color:var(--faint); font-size:11.5px}
+footer .fl{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+@media (max-width:820px){
+  .today{grid-template-columns:1fr}
+  .todaySide{flex-direction:row; flex-wrap:wrap}
+  .todaySide>*{flex:1 1 190px}
+  .brand span{display:none}
+  nav a{padding:6px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+</style>
+
+<header>
+  <div class="wrap hbar">
+    <div class="brand"><b>변리사 1차 진도판</b><span id="brandSub">2027년 1차 · 자연과학 + 민법연습장 + 특허연습장</span></div>
+    <nav>
+      <a href="#today">오늘</a>
+      <a href="#read">읽을 것</a>
+      <a href="#quiz">화학</a>
+      <a href="#road">골격</a>
+      <a href="#progress">진도 입력</a>
+      <a href="#schedule">일정</a>
+      <a href="#cycles">회독</a>
+      <a href="#rules">규칙</a>
+    </nav>
+    <div class="dday mono" id="dday">D-</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="today">
+  <div class="today">
+    <div class="card todayMain">
+      <div class="tdate">
+        <h1 id="tDate">—</h1>
+        <span class="wd" id="tWd"></span>
+        <span class="tag" id="tTag"></span>
+      </div>
+      <ul class="tasks" id="tTasks"></ul>
+    </div>
+    <div class="todaySide">
+      <div class="card stat">
+        <div class="k">오늘 순공</div>
+        <div class="v mono" id="tTotal">—</div>
+        <div class="s" id="tTotalSub">강의 + 회독 + 판례 필사</div>
+      </div>
+      <div class="card mile">
+        <div class="k">다가오는 완강·완독</div>
+        <div id="tMiles"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="read">
+  <div class="shead">
+    <span class="eyebrow">01</span>
+    <h2>오늘 읽을 것</h2>
+    <p>파일을 따로 열 필요 없다. 여기서 바로 본다.</p>
+  </div>
+  <div class="tabs" id="readTabs"></div>
+  <div class="card reader" id="reader"></div>
+</section>
+
+<section id="quiz">
+  <div class="shead">
+    <span class="eyebrow">02</span>
+    <h2>오늘의 화학</h2>
+    <p id="quizSub">매일 8문항 · 답은 눌러야 보인다</p>
+  </div>
+  <div class="card quizBox" id="quizBox"></div>
+  <p class="hint" id="quizHint"></p>
+</section>
+
+<section id="road">
+  <div class="shead">
+    <span class="eyebrow">03</span>
+    <h2>시험까지 골격</h2>
+    <p>9/30 → <b>1/29</b> · 학습일 89일 · 519시간 · 2월은 비워 둔다</p>
+  </div>
+  <div class="tblwrap">
+    <table class="road"><thead><tr id="roadHead"></tr></thead><tbody id="roadBody"></tbody></table>
+  </div>
+  <div class="cyc" style="margin-top:14px" id="roadCards"></div>
+</section>
+
+<section id="progress">
+  <div class="shead">
+    <span class="eyebrow">04</span>
+    <h2>진도 입력</h2>
+    <p>여기 숫자만 고치면 아래 일정이 전부 다시 깔린다.</p>
+  </div>
+  <div class="card inputs">
+    <div class="igrid" id="igrid"></div>
+    <div class="btns">
+      <button class="pri" id="btnSave">직접 고친 값 저장</button>
+      <button id="btnReset">사이트 기준으로 되돌리기</button>
+      <button id="btnLink">이 진도로 링크 복사</button>
+      <span class="saveState" id="saveState"></span>
+    </div>
+    <p class="hint">위 «오늘» 칸에서 <b>체크하면 그 즉시</b> 아래 숫자가 올라간다. 따로 누를 것은 없다. 체크를 풀면 되돌아간다.
+    계획과 다르게 나갔을 때만(강의를 3강 중 1강만 들었을 때 등) 숫자를 직접 고치고 <b>직접 고친 값 저장</b>을 누른다.</p>
+    <p class="hint">진도는 <b>사이트에 배포된 값</b>과 <b>이 브라우저에 저장된 값</b> 중 <b>더 나중 것</b>이 자동으로 쓰인다.
+    계획을 다시 짜서 새로 배포하면 그쪽이 최신이 되므로, 주소창에 <b>dangchame.github.io/memo-1qtby4</b> 만 쳐도 최신이 나온다.</p>
+    <p class="hint" id="syncHint"></p>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="shead">
+    <span class="eyebrow">05</span>
+    <h2>일정</h2>
+    <p id="schedSub"></p>
+  </div>
+  <div class="tabs" id="schedTabs"></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr>
+        <th>날짜</th><th>자연과학 강의</th><th class="num">강</th><th class="num">강의+예습</th>
+        <th>민법</th><th>특허</th><th>상표</th><th>디보</th><th>기출</th><th>비고</th><th class="num">총합</th>
+      </tr></thead>
+      <tbody id="schedBody"></tbody>
+    </table>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--accentSoft)"></i>오늘</span>
+    <span><i class="sw" style="background:var(--line2)"></i>지난 날</span>
+    <span><i class="sw" style="background:var(--goodSoft)"></i>전업 공부일</span>
+    <span><i class="sw" style="background:var(--warnSoft)"></i>가벼운 날</span>
+    <span>* = 미개강 추정치</span>
+  </div>
+</section>
+
+<section id="cycles">
+  <div class="shead">
+    <span class="eyebrow">06</span>
+    <h2>회독</h2>
+    <p>4과목 · 3회독까지 전문항, 4·5회독은 오답만</p>
+  </div>
+  <div class="cyc" id="cycCards"></div>
+  <div class="tabs" id="cycTabs"></div>
+  <div class="tblwrap">
+    <table>
+      <thead><tr>
+        <th>날짜</th><th>범위</th><th class="num">쪽수</th><th class="num">소요</th><th class="num">누적</th>
+      </tr></thead>
+      <tbody id="cycBody"></tbody>
+    </table>
+  </div>
+  <p class="hint" id="cycHint"></p>
+</section>
+
+<section id="rules">
+  <div class="shead">
+    <span class="eyebrow">07</span>
+    <h2>규칙</h2>
+    <p>계획을 다시 짤 때 지켜야 하는 것들</p>
+  </div>
+  <div class="rules" id="rulesBox"></div>
+</section>
+
+<footer class="wrap">
+  <div class="fl">
+    <span id="footSrc">2027년 변리사 1차 · 개인 학습 진도판</span>
+    <span id="footStamp"></span>
+  </div>
+</footer>
+</main>
+
+<script>
+const INV = /*INVENTORY*/;
+const TRACE_BODY = /*TRACE_BODY*/;
+const CHEM_SHEET = /*CHEM_SHEET*/;
+const CHEM_MAP = /*CHEM_MAP*/;
+const CHEM_QUIZ = /*CHEM_QUIZ*/;
+
+/* ---------------- 기본 설정 ---------------- */
+const SETTINGS_VERSION = 8;   // 교재·속도·기간이 바뀌면 올린다
+// 배포 시점의 진도. Claude가 재산출할 때마다 갱신된다.
+// 주소창에 그냥 dangchame.github.io/memo-1qtby4 만 쳐도 이 값이 기본이 된다.
+const PUBLISHED = { at: "/*PUBLISHED_AT*/", progress: /*PUBLISHED_PROGRESS*/ };
+const DEFAULTS = {
+  progress:{ chemPast:2, phyIntro:4, phyBase:0, phyPast1:0, phyPast2:0, chemMC:0, chemFin:0,
+             bioBase:0, bioPast:0, bioMC:0, bioFin:0, earthBase:0, earthMC:0,
+             mgPage:55, ptPage:105, stPage:0, dsPage:0, exPage:0, traceDone:1 },
+  settings:{
+    rampStart:"2026-10-02",
+    capRamp:[330],
+    monthCap:{ "2026-10":330, "2026-11":384, "2026-12":384, "2027-01":384 },
+    dayCap:{ "2026-09-29":0,
+      "2026-10-02":330, "2026-10-03":330,
+      "2026-10-05":165, "2026-10-06":165, "2026-10-07":330, "2026-10-08":330,
+      "2026-10-12":165, "2026-10-13":165, "2026-10-14":330, "2026-10-15":330,
+      "2026-10-16":210, "2026-10-17":150, "2026-10-18":150, "2026-10-19":165,
+      "2026-10-20":330, "2026-10-21":330, "2026-10-22":210, "2026-10-23":330,
+      "2026-10-28":330, "2026-10-29":330, "2026-10-30":330, "2026-10-31":330 },
+    dayNote:{ "2026-10-03":"주말 보충", "2026-10-05":"개인 일정", "2026-10-06":"개인 일정",
+      "2026-10-12":"개인 일정", "2026-10-13":"개인 일정", "2026-10-16":"개인 일정",
+      "2026-10-17":"개인 일정", "2026-10-18":"개인 일정", "2026-10-19":"개인 일정",
+      "2026-10-22":"개인 일정", "2026-10-31":"주말 보충" },
+    offDays:["2026-09-29","2026-09-30","2026-10-01","2026-10-09","2026-10-10","2026-10-11",
+             "2026-10-24","2026-10-25","2026-10-26","2026-10-27"],
+    books:[
+      {k:"mg", name:"민법연습장",   start:3, end:275, speed:6,  end1:"2026-11-10", w:0.45},
+      {k:"pt", name:"특허연습장",   start:2, end:362, speed:15, end1:"2026-11-06", w:0.27},
+      {k:"st", name:"상표연습장",   start:2, end:68,  speed:6,  end1:"2026-11-17", w:0.16},
+      {k:"ds", name:"디보법 문제집", start:1, end:200, speed:15, end1:"2026-12-11", w:0.12, from:"2026-11-02"},
+      {k:"ex", name:"10개년 기출", start:1, end:800, speed:40, end1:"2027-01-18", w:0.20, from:"2027-01-04", maxCycle:2, unit:"문"}
+    ],
+    cycleDays:30,
+    writeMin:15,
+    holidays:[], useHolidays:false
+  },
+  checks:{},
+  dayBase:{}
+};
+const HOLIDAY_SUGGEST = [
+  ["2026-09-24","추석 연휴"],["2026-09-25","추석"],
+  ["2026-10-05","대체공휴일(개천절)"],["2026-10-09","한글날"],
+  ["2026-12-25","성탄절"],["2027-01-01","신정"]
+];
+const EXAM = "2027-02-20";      // 시험일 — D-day 표시용
+const PLAN_END = "2027-01-29";  // 계획은 여기서 끝난다. 2월은 비워 둔다.
+// 판례 필사 회차 — 민소_판례_필사장.md 와 같은 순서
+const TRACE = [
+  ["1-2-1","신의칙 — 소송상 권능의 실효"],
+  ["1-2-2","신의칙 — 모순되는 거동의 금지"],
+  ["1-2-3","편취판결 · 실효의 원칙"],
+  ["1-2-4","관련재판적 · 관할선택권 남용"],
+  ["2-1-2","재판권 — 주권면제"],
+  ["2-2-1","국제재판관할 — 실질적 관련성"],
+  ["2-2-2","국제재판관할 — 관련사건·법인"],
+  ["2-3","관할의 종류와 합의관할"],
+  ["—","소송요건 · 소의 이익"],
+  ["—","당사자능력 · 당사자적격"],
+  ["2-4-1","법관의 제척"],
+  ["2-4-2","법관의 기피"],
+  ["2-5-2","합의관할과 이송"],
+  ["2-6A","이송결정의 기속력"],
+  ["2-7-1","당사자확정과 표시정정"],
+  ["2-7-3","제소 전 사망"],
+  ["2-8-1","소송 중 사망과 절차의 중단"],
+  ["2-9","조합의 소송수행"],
+  ["2-10-1","당사자적격"],
+  ["2-11-1 · 2-14","소송능력과 쌍방대리"]
+];
+// 골격(학습관리_1차_전체골격.md) 순서.
+// 생물 기본 72 · 기출 30 · 객관식 30 = 103h 는 듣지 않는다(26년 8/10 득점 과목).
+const ORDER = ["chemPast","chemMC","chemFin",
+               "phyIntro","phyBase","phyPast1","phyPast2",
+               "earthBase","earthMC","bioFin"];
+
+let S = JSON.parse(JSON.stringify(DEFAULTS));
+let DB = null, dbDoc = null;
+
+/* ---------------- 날짜 유틸 ---------------- */
+const WD = ["일","월","화","수","목","금","토"];
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const stamp = () => new Date().toISOString();
+const ts = v => { const n = v ? Date.parse(v) : NaN; return isNaN(n) ? 0 : n; };
+const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const addD = (d,n)=>{ const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const md = d => (d.getMonth()+1)+"/"+d.getDate();
+function today(){ const n=new Date(); return new Date(n.getFullYear(),n.getMonth(),n.getDate()); }
+function isStudyDay(d){ return capacity(d)>0; }
+function studyDays(from,count){
+  // 시험 이후엔 가용이 0이라 count를 영영 못 채운다 → 반드시 상한을 둔다
+  const out=[]; let c=new Date(from); const stop=addD(parse(PLAN_END),1);
+  while(out.length<count && c<stop){ if(isStudyDay(c)) out.push(new Date(c)); c=addD(c,1); }
+  return out;
+}
+function studyDaysUntil(from,to){
+  const out=[]; let c=new Date(from); let guard=0;
+  while(c<=to && guard++<800){ if(isStudyDay(c)) out.push(new Date(c)); c=addD(c,1); }
+  return out;
+}
+function fm(min){
+  const m=Math.round(min); const h=Math.floor(m/60);
+  return h ? h+"h"+String(m%60).padStart(2,"0")+"m" : m+"m";
+}
+
+/* ---------------- 강의 시퀀스 ---------------- */
+// 오늘 계획을 세우는 기준 진도. 오늘 체크를 시작했으면 그 시점 스냅샷을 쓴다.
+function basis(){
+  const k=iso(today());
+  return (S.dayBase && S.dayBase[k]) ? S.dayBase[k] : S.progress;
+}
+function lectureQueue(){
+  const q=[]; const B=basis();
+  for(const id of ORDER){
+    const c=INV.find(x=>x.id===id); if(!c) continue;
+    const done=B[id]||0;
+    c.lectures.forEach((l,i)=>{
+      if(i<done) return;
+      q.push({course:c.short, courseId:id, name:l.n, min:l.m/2, prep:c.prep, est:!!l.e,
+              cost:l.m/2 + c.prep});
+    });
+  }
+  return q;
+}
+function mondayOf(d){ const x=new Date(d); const k=(x.getDay()+6)%7; return addD(x,-k); }
+// 그날 쓸 수 있는 총 순공 시간(분). 0이면 공부 안 하는 날.
+function capacity(d){
+  const st=S.settings, k=iso(d);
+  if(st.offDays.includes(k)) return 0;
+  if(st.dayCap[k]!==undefined) return st.dayCap[k];
+  if(d.getDay()===0||d.getDay()===6) return 0;          // 기본은 주 5일
+  if(d > parse(PLAN_END)) return 0;             // 1/29 이후는 계획하지 않는다
+  const mk=k.slice(0,7);
+  if(st.monthCap && st.monthCap[mk]!==undefined) return st.monthCap[mk];
+  const start=parse(st.rampStart);
+  const w=Math.round((mondayOf(d)-mondayOf(start))/6048e5);
+  return st.capRamp[Math.min(Math.max(w,0),st.capRamp.length-1)];
+}
+
+/* ---------------- 회독 배분 ---------------- */
+function alloc(days, total, startPage, speed, cycle){
+  const w=days.map(capacity), sum=w.reduce((a,b)=>a+b,0);
+  const out=[]; let p=startPage, given=0;
+  days.forEach((d,i)=>{
+    let c = (i===days.length-1) ? total-given : Math.round(total*w[i]/sum);
+    if(c<0) c=0; given+=c;
+    out.push({date:d, a:p, b:p+c-1, n:c, min:c/speed*60, cycle});
+    p+=c;
+  });
+  return out.filter(x=>x.n>0);
+}
+// 책 하나의 회독 일정. 1회독은 지정된 완료일까지, 이후는 cycleDays 주기.
+function bookSlices(book, from){
+  // 오늘 계획이 흔들리지 않도록 "오늘 아침 진도"를 기준으로 삼는다 (체크해도 범위가 안 바뀜)
+  const st=S.settings, cur=basis()[book.k+"Page"]||0;
+  const out=[];
+  const begin = book.from ? new Date(Math.max(parse(book.from), from)) : from;
+  const e1=parse(book.end1), END=parse(PLAN_END);
+  // 1회독 — 지정된 완료일까지
+  if(e1>=begin){
+    const d1=studyDaysUntil(begin,e1);
+    const left=book.end-Math.max(cur, book.start-1);
+    if(d1.length && left>0) out.push(...alloc(d1, left, Math.max(cur,book.start-1)+1, book.speed, 1));
+  }
+  // 2회독 이후 — 남은 학습일을 회독별 소요시간 비중으로 나눈다
+  const rest=studyDaysUntil(addD(e1,1), END);
+  if(!rest.length) return out;
+  const maxC=book.maxCycle||5;
+  const specs=[];
+  for(let c=2;c<=maxC;c++){
+    const frac = c<=3 ? 1 : (c===4 ? 0.15 : 0.08);   // 4·5회독은 오답만
+    const sp = book.speed*(1+0.35*(c-1));            // 회독마다 빨라진다
+    const pages=Math.max(1, Math.round((book.end-book.start+1)*frac));
+    specs.push({c, pages, sp, hours:pages/sp});
+  }
+  const totH=specs.reduce((a,x)=>a+x.hours,0);
+  let idx=0;
+  for(let i2=0;i2<specs.length;i2++){
+    const x=specs[i2];
+    const n = (i2===specs.length-1) ? rest.length-idx
+            : Math.max(1, Math.round(rest.length*x.hours/totH));
+    const ds=rest.slice(idx, idx+n); idx+=n;
+    if(!ds.length) break;
+    out.push(...alloc(ds, x.pages, book.start, x.sp, x.c));
+  }
+  return out;
+}
+
+/* ---------------- 일정 산출 ---------------- */
+let PLAN=null;
+function build(){
+  const t=today(), st=S.settings;
+  const start = t < parse(st.rampStart) ? parse(st.rampStart) : t;
+  const q=lectureQueue();
+  const days=studyDaysUntil(start, parse(PLAN_END));
+  const BK={};
+  for(const b of st.books){
+    const m={}; for(const x of bookSlices(b,start)) m[iso(x.date)]=x;
+    BK[b.k]=m;
+  }
+  let i=0; const rows=[];
+  for(const d of days){
+    const key=iso(d);
+    const books=st.books.map(b=>({b, s:BK[b.k][key]})).filter(x=>x.s);
+    if(i>=q.length && !books.length) break;
+    const cap=capacity(d);
+    const revMin=books.reduce((a,x)=>a+x.s.min,0);
+    const budget=Math.max(0, cap - revMin - st.writeMin);
+    let acc=0; const got=[];
+    while(i<q.length && budget>0){
+      const c=q[i].cost;
+      if(got.length && acc+c > budget*1.12) break;
+      got.push(q[i]); acc+=c; i++;
+      if(acc >= budget*0.9) break;
+    }
+    rows.push({date:d, cap, lec:got, lecMin:acc, books,
+               total:acc+revMin+st.writeMin, note:st.dayNote[key]||""});
+  }
+  PLAN={rows, queue:q, BK};
+  return PLAN;
+}
+
+function lecLabel(got){
+  if(!got.length) return "—";
+  const f=got[0], l=got[got.length-1];
+  const one=got.length===1;
+  const nm = one ? `${f.course} ${f.name}` :
+    (f.course===l.course ? `${f.course} ${f.name} - ${l.name}` : `${f.course} ${f.name} - ${l.course} ${l.name}`);
+  return nm + (got.some(x=>x.est) ? ' <span class="est">*</span>' : "");
+}
+function milestones(){
+  const out=[]; const q=PLAN.queue;
+  const lastIdx={};
+  q.forEach((x,i)=>{ lastIdx[x.courseId]=i; });
+  const rows=PLAN.rows; let seen=0; const dayOf={};
+  rows.forEach(r=>{ r.lec.forEach(()=>{ dayOf[seen]=r.date; seen++; }); });
+  for(const id of ORDER){
+    if(lastIdx[id]===undefined) continue;
+    const c=INV.find(x=>x.id===id);
+    const d=dayOf[lastIdx[id]];
+    if(d) out.push({name:c.name+" 완강", date:d});
+    if(out.length>=3) break;
+  }
+  for(const b of S.settings.books){
+    const d=parse(b.end1);
+    if(d>=today()) out.push({name:b.name+" 1회독", date:d});
+  }
+  out.sort((a,b)=>a.date-b.date);
+  return out.slice(0,4);
+}
+
+/* ---------------- 렌더 ---------------- */
+function renderToday(){
+  const t=today();
+  const row=PLAN.rows.find(r=>iso(r.date)===iso(t));
+  document.getElementById("tDate").textContent=(t.getMonth()+1)+"월 "+t.getDate()+"일";
+  document.getElementById("tWd").textContent=WD[t.getDay()]+"요일";
+  const tag=document.getElementById("tTag");
+  const ul=document.getElementById("tTasks");
+  const key=iso(t); S.checks[key]=S.checks[key]||{};
+
+  if(!row){
+    tag.textContent="휴식일"; tag.className="tag rest";
+    const off=S.settings.offDays.includes(iso(t));
+    ul.innerHTML='<li><div class="tk"><div class="val">'+(off?"공부 못 하는 날로 지정돼 있다.":"오늘은 계획된 학습일이 아니다.")+
+      '</div><div class="sub">'+(off?"이 날의 몫은 앞뒤 학습일에 이미 나눠 실려 있다.":"주 5일(월-금) 공부 + 2일 휴식이 원칙.")+'</div></div></li>';
+    document.getElementById("tTotal").textContent="—";
+    document.getElementById("tTotalSub").textContent="쉬는 날";
+  }else{
+    const light=row.cap<330;
+    tag.textContent = row.note ? row.note+" · "+fm(row.cap) : light ? "가벼운 날 · "+fm(row.cap) : "학습일";
+    tag.className = light ? "tag rest" : "tag";
+    const items=[
+      {id:"sci", lbl:"자연과학", val:lecLabel(row.lec), sub:row.lec.length+"강 · 예습 "+fm(row.lec.reduce((a,b)=>a+b.prep,0))+" + 강의 "+fm(row.lec.reduce((a,b)=>a+b.min,0)), min:row.lecMin},
+      ...row.books.map(x=>({id:x.b.k, lbl:x.b.name, val:x.s.a+" - "+x.s.b+"p",
+        sub:x.s.n+(x.b.unit||"p")+" · "+(x.s.cycle>1?`${x.s.cycle}회독`+(x.s.cycle>3?" 오답만":""):"1회독"), min:x.s.min})),
+      (function(){
+        const i=S.progress.traceDone||0;
+        const t=TRACE[i];
+        return {id:"wr", lbl:"판례 필사",
+          val: t ? `${i+1}회차 · 사례 ${t[0]}` : "필사장 소진 — 다음 회차 요청",
+          sub: t ? `${t[1]} · 아래 «읽을 것»에 전문` : "다음 회차를 만들어 달라고 하면 된다",
+          min:S.settings.writeMin};
+      })()
+    ].filter(Boolean);
+    ul.innerHTML=items.map(x=>{
+      const ck=S.checks[key][x.id]?" checked":"";
+      return `<li class="${S.checks[key][x.id]?"done":""}" data-k="${x.id}">
+        <input type="checkbox" class="chk" data-k="${x.id}"${ck} aria-label="${x.lbl} 완료">
+        <div class="tk"><div class="lbl">${x.lbl}</div><div class="val">${x.val}</div><div class="sub">${x.sub}</div></div>
+        <div class="tmin">${fm(x.min)}</div></li>`;
+    }).join("");
+    const doneMin=items.filter(x=>S.checks[key][x.id]).reduce((a,b)=>a+b.min,0);
+    document.getElementById("tTotal").textContent=fm(row.total);
+    document.getElementById("tTotalSub").textContent = doneMin ? "완료 "+fm(doneMin)+" · 남음 "+fm(row.total-doneMin) : "강의 + 회독 + 판례 필사";
+  }
+  const ms=milestones();
+  document.getElementById("tMiles").innerHTML=ms.map(m=>
+    `<div class="mrow"><span>${m.name}</span><b>${md(m.date)} (${WD[m.date.getDay()]})</b></div>`).join("");
+  const dd=Math.round((parse(EXAM)-t)/864e5);
+  document.getElementById("dday").textContent="1차 D-"+dd;
+}
+
+let schedScope="all";
+function renderSched(){
+  const t=today();
+  const rows=PLAN.rows.filter(r=>{
+    if(schedScope==="all") return true;
+    return (r.date.getMonth()+1)===Number(schedScope) ;
+  });
+  const body=document.getElementById("schedBody");
+  body.innerHTML=rows.map(r=>{
+    const cls=[]; if(iso(r.date)===iso(t)) cls.push("now"); else if(r.date<t) cls.push("past");
+    if(r.date.getDay()===1) cls.push("wkstart");
+    const tot=r.cap>=330?fm(r.total):`<span class="pill w">${fm(r.total)}</span>`;
+    return `<tr class="${cls.join(" ")}">
+      <td class="d">${md(r.date)}<span class="wd">${WD[r.date.getDay()]}</span></td>
+      <td>${lecLabel(r.lec)}</td>
+      <td class="num">${r.lec.length||""}</td>
+      <td class="num">${r.lecMin?fm(r.lecMin):"—"}</td>
+      ${["mg","pt","st","ds","ex"].map(k=>{const x=r.books.find(b=>b.b.k===k);
+        return `<td class="num">${x?x.s.a+"-"+x.s.b+(x.b.unit||"p"):"—"}</td>`;}).join("")}
+      <td class="est">${r.note||""}</td>
+      <td class="num">${tot}</td></tr>`;
+  }).join("");
+  const over=rows.filter(r=>r.total>420).length;
+  document.getElementById("schedSub").textContent =
+    `${rows.length}일 · 하루 평균 ${fm(rows.reduce((a,b)=>a+b.total,0)/(rows.length||1))}` +
+    (over?` · 7시간 초과 ${over}일`:" · 전부 7시간 이내");
+}
+
+let cycScope="mg";
+function renderCyc(){
+  const st=S.settings, t=today();
+  const specs=st.books.map(b=>({k:b.k, nm:b.name, cur:S.progress[b.k+"Page"]||0,
+    end:b.end, start:b.start, sp:b.speed, end1:b.end1,
+    arr:Object.values(PLAN.BK[b.k]).sort((x,y)=>x.date-y.date)}));
+  document.getElementById("cycCards").innerHTML=specs.map(s=>{
+    const pct=Math.round(s.cur/s.end*100);
+    const c1=s.arr.filter(x=>x.cycle===1);
+    const per=c1.length?Math.round(c1.reduce((a,b)=>a+b.n,0)/c1.length):0;
+    return `<div class="card cycCard">
+      <div class="cycTop"><h3>${s.nm} <span class="rng mono">${s.start}-${s.end}p</span></h3><span class="pg mono">${s.cur}p · ${pct}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="cycMeta"><span>하루 <b>${per}p</b></span><span>소요 <b>${fm(per/s.sp*60)}</b></span>
+      <span>1회독 완료 <b>${md(parse(s.end1))}</b></span></div></div>`;
+  }).join("");
+  document.getElementById("cycTabs").innerHTML=specs.map(s=>
+    `<button data-c="${s.k}" aria-selected="${cycScope===s.k}">${s.nm}</button>`).join("");
+  const spec=specs.find(s=>s.k===cycScope);
+  let cum=spec.cur;
+  document.getElementById("cycBody").innerHTML=spec.arr.slice(0,60).map(x=>{
+    const cls=[]; if(iso(x.date)===iso(t)) cls.push("now"); else if(x.date<t) cls.push("past");
+    if(x.date.getDay()===1) cls.push("wkstart");
+    cum=x.b;
+    return `<tr class="${cls.join(" ")}">
+      <td class="d">${md(x.date)}<span class="wd">${WD[x.date.getDay()]}</span></td>
+      <td class="mono">${x.a} - ${x.b}p ${x.cycle>1?`<span class="pill">회독 ${x.cycle}</span>`:""}</td>
+      <td class="num">${x.n}p</td><td class="num">${fm(x.min)}</td>
+      <td class="num">${Math.round(x.b/spec.end*100)}%</td></tr>`;
+  }).join("");
+  document.getElementById("cycHint").textContent =
+    `1회독은 과목별 목표일까지 끝내고, 이후 ${S.settings.cycleDays}학습일 주기로 돈다. **3회독까지 전문항, 4·5회독은 오답만**(15% → 8% 가정). 해설이 빠진 연습장이라 쪽수는 적어도 페이지당 문제가 많다.`;
+}
+
+const ROADMAP={
+  months:[["10월",24],["11월",21],["12월",23],["1월",21]],
+  rows:[
+   ["민법",      [["연습장 1회독",25],["1회독 완료 · 2회독",30],["2회독 완료 · 3회독",33],["3회독 완료 · 4·5회독 오답만",23]],111],
+   ["특허법",    [["연습장 1회독",12],["1회독 완료 · 2회독",15],["3회독",18],["3회독 완료 · 4·5회독 오답만",14]],59],
+   ["상표법",    [["연습장 1회독",6],["1회독 완료 · 2회독",8],["3회독",8],["4·5회독 오답만",6]],28],
+   ["디보법",    [["",0],["문제집 1회독",6],["1회독 완료 · 2회독",9],["2회독 완료",8]],23],
+   ["10개년 기출",[["",0],["",0],["1회독 착수",7],["1회독 완료 · 2회독",26]],33],
+   ["물리",      [["강의 입문 완강 → 기본 착수",20],["강의 기본 완료 → 기출 1·2단계 완결",54],["문제집 2회독",30],["문제집 3회독",22]],126],
+   ["화학",      [["강의 기출 → 객관식 → 최종 완결",48],["문제집",2],["문제집 2회독",25],["문제집 3회독",25]],100],
+   ["생물",      [["",0],["최종정리 15강",7],["",0],["",0]],7],
+   ["지구과학",  [["",0],["강의 기본 23 + 문풀 10 완결",23],["",0],["",0]],23]
+  ],
+  goal:[["민법","95","95 유지"],["산재법","85","90"],["자연과학","55","75"],["평균","78.3","86.7"]]
+};
+function renderRoad(){
+  const t=today(), cm=(t.getFullYear()===2027? t.getMonth()+1+12 : t.getMonth()+1);
+  const idx=ROADMAP.months.findIndex(([m])=>{
+    const n=parseInt(m); return (n>=10? n : n+12)===cm;
+  });
+  document.getElementById("roadHead").innerHTML='<th>과목</th>'+
+    ROADMAP.months.map(([m,d],i)=>`<th class="${i===idx?'now':''}">${m}<span class="h">${d}일</span></th>`).join('')+'<th class="num">계</th>';
+  const sums=ROADMAP.months.map(()=>0);
+  const body=ROADMAP.rows.map(([nm,cells,tot])=>{
+    const tds=cells.map(([txt,h],i)=>{ sums[i]+=h;
+      return `<td class="m">${txt||'·'}${h?`<span class="h">${h}h</span>`:''}</td>`; }).join('');
+    return `<tr><td>${nm}</td>${tds}<td class="num">${tot}h</td></tr>`;
+  }).join('');
+  const days=ROADMAP.months.map(([,d])=>d);
+  const sum=`<tr class="sum"><td>월 합계</td>`+sums.map((v,i)=>
+    `<td class="num">${v}h<span class="h">하루 ${(v/days[i]).toFixed(1)}h</span></td>`).join('')+
+    `<td class="num">${sums.reduce((a,b)=>a+b,0)}h</td></tr>`;
+  document.getElementById("roadBody").innerHTML=body+sum;
+  document.getElementById("roadCards").innerHTML=`
+    <div class="card cycCard"><div class="cycTop"><h3>목표 점수</h3></div>
+      ${ROADMAP.goal.map(([k,a,b])=>`<div class="mrow"><span>${k}</span><b>${a} → ${b}</b></div>`).join('')}</div>
+    <div class="card cycCard"><div class="cycTop"><h3>완결 시점</h3></div>
+      <div class="mrow"><span>화학 강의 전량</span><b>10월 말</b></div>
+      <div class="mrow"><span>자연과학 강의 전량</span><b>11월 말</b></div>
+      <div class="mrow"><span>전 과목 3회독</span><b>1월</b></div>
+      <div class="mrow"><span>기출 2회독 마무리</span><b>2월</b></div></div>`;
+}
+// 매일 8문항씩 순환. 날짜를 기준으로 정해지므로 하루 안에서는 늘 같은 문제가 나온다.
+const QUIZ_PER_DAY=8;
+let quizShowAll=false;
+function quizToday(){
+  if(!CHEM_QUIZ.length) return {items:[],from:0,round:1};
+  const base=parse("2026-10-02");
+  const n=Math.max(0, Math.round((today()-base)/864e5));
+  const from=(n*QUIZ_PER_DAY)%CHEM_QUIZ.length;
+  const round=Math.floor((n*QUIZ_PER_DAY)/CHEM_QUIZ.length)+1;
+  const items=[];
+  for(let i=0;i<Math.min(QUIZ_PER_DAY,CHEM_QUIZ.length);i++)
+    items.push(CHEM_QUIZ[(from+i)%CHEM_QUIZ.length]);
+  return {items,from,round};
+}
+function renderQuiz(){
+  const box=document.getElementById("quizBox");
+  if(!CHEM_QUIZ.length){ box.innerHTML='<p class="rmiss">암기 시트에 문항이 없다.</p>'; return; }
+  const {items,from,round}=quizToday();
+  document.getElementById("quizSub").textContent=
+    `매일 ${QUIZ_PER_DAY}문항 · 답은 눌러야 보인다 · 전체 ${CHEM_QUIZ.length}문항 ${round}회전째`;
+  box.innerHTML=
+    `<div class="quizBar"><button id="qAll">${quizShowAll?"답 모두 숨기기":"답 모두 보기"}</button>`+
+    `<span class="rng">${from+1} - ${from+items.length} / ${CHEM_QUIZ.length}</span></div>`+
+    items.map((x,i)=>`<div class="qItem">
+      <div class="qTop"><span class="qNo">${i+1}</span><span class="qQ">${x.q}</span></div>
+      <div class="qMeta">${x.sec}${x.page?" · "+x.page:""}</div>
+      <button class="qBtn" data-a="${i}">답 보기</button>
+      <div class="qA" id="qa${i}" ${quizShowAll?"":"hidden"}>${x.a}</div>
+    </div>`).join("");
+  document.getElementById("quizHint").textContent=
+    "강의가 없는 날에도 돈다. 화학은 26년에 1/10이었고, 놓으면 그대로 굳는다.";
+}
+let readScope="trace";
+function renderRead(){
+  const t=today();
+  const row=PLAN.rows.find(r=>iso(r.date)===iso(t));
+  const ti=S.progress.traceDone||0;
+  const round=TRACE_BODY.find(x=>x.n===ti+1);
+  // 오늘 들을 화학 강의에서 단원을 뽑는다
+  const chems=[...new Set((row?row.lec:[]).filter(l=>l.courseId==="chemPast")
+    .map(l=>CHEM_MAP[parseInt(l.name)]).filter(Boolean))];
+  const tabs=[{k:"trace", n:round?`판례 필사 ${round.n}회차`:"판례 필사"}];
+  for(const c of chems) if(CHEM_SHEET[c]) tabs.push({k:"chem"+c, n:CHEM_SHEET[c].title});
+  document.getElementById("readTabs").innerHTML=tabs.map(x=>
+    `<button data-r="${x.k}" aria-selected="${readScope===x.k}">${x.n}</button>`).join("");
+  if(!tabs.some(x=>x.k===readScope)) readScope=tabs[0].k;
+  const box=document.getElementById("reader");
+  if(readScope==="trace"){
+    if(!round){ box.innerHTML='<p class="rmiss">필사장이 '+TRACE_BODY.length+'회차까지만 작성돼 있다. 다음 회차를 만들어 달라고 하면 된다.</p>'; return; }
+    box.innerHTML=`<div class="rhead"><b>${round.n}회차</b><span>${round.title}</span><span style="margin-left:auto">10항목 · 15분</span></div>`+round.html;
+  } else {
+    const c=CHEM_SHEET[readScope.slice(4)];
+    box.innerHTML=`<div class="rhead"><b>${c.title}</b><span>강의 직전 5분</span></div>`+c.html;
+  }
+}
+const RULES=[
+  {t:"교재", items:[
+    "민법 = <b>민법연습장</b> (구 민공연 오엑스워크북) · <b>3p-275p</b>",
+    "특허 = <b>특허연습장</b> (구 해례객 연습장) · <b>2p-362p</b>",
+    "둘 다 <b>해설 없이 문제만</b> 있는 판. 2026-09-09부터 이 쪽번호로 진도를 잡는다.",
+    "구 교재(민공연 1024p · 특허 객관식 630p)는 9/8까지 각각 151p · 71p에서 멈췄다.",
+    "연습장 = 구 교재에서 <b>해설만 뺀 판</b>. 문제 순서·범위가 그대로라 쪽수만 비례 압축된 셈이다."]},
+  {t:"계획 원칙", items:[
+    "<b>주 5일(월-금) 공부 + 2일 휴식</b>이 모든 계획의 기준.",
+    "분할은 <b>강·회차 경계</b>에서만 끊는다. 한 논점을 두 날에 쪼개지 않는다.",
+    "페이지는 <b>책에 인쇄된 쪽번호</b> 기준.",
+    "인강은 <b>단계적 증량</b> — 실적이 따라올 때만 다음 단계로 올린다."]},
+  {t:"시간 계산", items:[
+    "<b>−5분 보정은 민사소송법 강의 한정.</b> 나머지는 표기 = 실제.",
+    "강의는 전부 <b>2배속</b> 기준.",
+    "예습(문제 선풀): 화학 기출·객관식 <b>20분/강</b>(실측) · 물리 기출 <b>30분/강</b>(가정) · 생물·지구 <b>10분/강</b> · 기본강의는 없음.",
+    "회독 속도: 민법연습장 <b>6p/h</b> · 특허연습장 <b>15p/h</b> — 환산값(6.7 · 17.2)에서 <b>보수적으로 내려 잡았다</b>.",
+    "회독 분량은 <b>그날 가용시간에 비례</b>해 나눈다. 전업일은 더 많이, 가벼운 날은 더 적게 가져간다."]},
+  {t:"특이 일정", warn:true, items:[
+    "9/11-9/15 미실시 → 완강일·회독완료일을 <b>1주씩 뒤로</b> 밀었다. 하루 9시간대가 과해서 내린 결정.",
+    "<b>글씨 교정 → 민소 판례 따라쓰기</b>로 바꿨다(하루 10항목 · 15분). 글씨와 판례 암기를 한 번에.",
+    "<b>민소 객관식은 일과에서 뺐다</b>(2026-09-17). 만들어 둔 퀴즈 파일은 그대로 남겨 둔다.",
+    "하루 <b>5시간대</b>로 돌아왔다. 화학 완강 9/28 · 물리 입문 9/30 · 회독 1 완료 10/16 · 물리 기본 10/19.",
+    "<b>10/22(목) · 10/26(월) · 10/27(화)</b> 공부 못 함 (10/24-25는 원래 주말)",
+    "공휴일은 무시한다 — 추석·한글날에도 주 5일 그대로 간다."]},
+  {t:"아직 미측정", warn:true, items:[
+    "<b>특허연습장 속도</b> — 옛 교재의 30p/h가 애초에 미측정이다. 지금 쓰는 15p/h는 거기서 환산한 뒤 더 낮춰 잡은 값이다.",
+    "<b>물리 기출 예습</b> — 30분/강 가정. 10월 착수 시 측정.",
+    "미개강 강의(<b>*</b> 표시)는 같은 과목 실측 평균으로 추정한 값이다."]},
+  {t:"세션 분리", items:[
+    "<b>계획 세션</b> — 일정 재산출·진도 로그·알림 루틴.",
+    "<b>채점·퀴즈 세션</b> — 객관식 퀴즈는 일과에서 뺐다. 파일은 보존.",
+    "진도가 바뀌면 이 판을 먼저 고치고, 채점 세션에는 파일로 전달된다."]}
+];
+function renderRules(){
+  document.getElementById("rulesBox").innerHTML=RULES.map(r=>
+    `<div class="card rule${r.warn?" warn":""}"><h3><i class="dot"></i>${r.t}</h3><ul>${r.items.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+}
+
+const FIELDS=[
+  {k:"chemPast", l:"화학 기출풀이", u:"강"},
+  {k:"phyIntro", l:"물리 입문", u:"강"},
+  {k:"phyBase", l:"물리 기본", u:"강"},
+  {k:"phyPast1", l:"물리 기출 1단계", u:"강"},
+  {k:"phyPast2", l:"물리 기출 2단계", u:"강"},
+  {k:"chemMC", l:"화학 객관식", u:"강"},
+  {k:"mgPage", l:"민법연습장", u:"p까지"},
+  {k:"ptPage", l:"특허연습장", u:"p까지"},
+  {k:"stPage", l:"상표연습장", u:"p까지"},
+  {k:"dsPage", l:"디보법 문제집", u:"p까지"},
+  {k:"exPage", l:"10개년 기출", u:"문항까지"},
+  {k:"traceDone", l:"판례 필사", u:"회차까지"}
+];
+const DATEFLD={k:"rampStart", l:"증량 시작일", hint:"실적이 안 따라오면 이 날짜를 뒤로 미루면 된다"};
+function renderInputs(){
+  document.getElementById("igrid").innerHTML=FIELDS.map(f=>{
+    const c=INV.find(x=>x.id===f.k);
+    const st=S.settings;
+    let of;
+    if(c) of=`전체 ${c.count}강`;
+    else if(f.k.endsWith("Page")){ const b=st.books.find(x=>x.k===f.k.slice(0,-4)); of=b?`${b.start}-${b.end}p`:""; }
+    else if(f.k==="traceDone") of=`전체 ${TRACE.length}회차 작성됨`;
+    else of="";
+    return `<div class="fld"><label for="f_${f.k}">${f.l}</label>
+      <div class="row"><input type="number" id="f_${f.k}" min="0" value="${S.progress[f.k]}"><span class="unit">${f.u}</span></div>
+      <div class="of">${of}</div></div>`;
+  }).join("") +
+  `<div class="fld"><label for="f_rampStart">${DATEFLD.l}</label>
+    <div class="row"><input type="date" id="f_rampStart" value="${S.settings.rampStart}"></div>
+    <div class="of">${DATEFLD.hint}</div></div>`;
+}
+
+function renderAll(){
+  build(); renderToday(); renderSched(); renderCyc(); renderRead(); renderRoad(); renderQuiz();
+  document.getElementById("schedTabs").innerHTML=
+    ['all','9','10','11','12'].map(s=>`<button data-s="${s}" aria-selected="${schedScope===s}">${s==='all'?'전체':s+'월'}</button>`).join("");
+  const at=S.updatedAt||PUBLISHED.at;
+  const d=new Date(ts(at)||Date.now());
+  document.getElementById("footStamp").textContent=
+    `진도 기준 ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")} · ${SOURCE}`;
+}
+
+/* ---------------- 이벤트 ---------------- */
+document.addEventListener("click",e=>{
+  const st=e.target.closest("#schedTabs button");
+  if(st){ schedScope=st.dataset.s; renderSched();
+    document.querySelectorAll("#schedTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===schedScope)); return; }
+  const ct=e.target.closest("#cycTabs button");
+  if(ct){ cycScope=ct.dataset.c; renderCyc(); return; }
+  const rt=e.target.closest("#readTabs button");
+  if(rt){ readScope=rt.dataset.r; renderRead(); return; }
+  const qb=e.target.closest(".qBtn");
+  if(qb){ const el=document.getElementById("qa"+qb.dataset.a);
+    el.hidden=!el.hidden; qb.textContent=el.hidden?"답 보기":"답 숨기기"; return; }
+  if(e.target.closest("#qAll")){ quizShowAll=!quizShowAll; renderQuiz(); return; }
+});
+// 체크하면 그 즉시 진도가 올라간다. 체크를 풀면 되돌아간다.
+function applyChecks(){
+  const key=iso(today());
+  const base=S.dayBase && S.dayBase[key];
+  if(!base) return;
+  const row=PLAN.rows.find(r=>iso(r.date)===key);
+  Object.assign(S.progress, base);          // 일단 아침 상태로 되돌리고
+  const ck=S.checks[key]||{};
+  if(row){                                   // 체크된 것만 전진시킨다
+    if(ck.sci) row.lec.forEach(l=>{ S.progress[l.courseId]=(S.progress[l.courseId]||0)+1; });
+    for(const x of row.books) if(ck[x.b.k]) S.progress[x.b.k+"Page"]=x.s.b;
+    if(ck.wr) S.progress.traceDone=Math.min((base.traceDone||0)+1, TRACE.length);
+  }
+  S.updatedAt=stamp(); SOURCE="내가 입력";
+}
+document.addEventListener("change",e=>{
+  const c=e.target.closest(".chk");
+  if(c){
+    const key=iso(today());
+    S.checks[key]=S.checks[key]||{};
+    S.dayBase=S.dayBase||{};
+    if(!S.dayBase[key]) S.dayBase[key]={...S.progress};   // 오늘 아침 상태를 한 번만 기록
+    S.checks[key][c.dataset.k]=c.checked;
+    applyChecks();
+    renderInputs(); renderAll(); save();
+    return;
+  }
+});
+document.getElementById("btnSave").addEventListener("click",()=>{
+  FIELDS.forEach(f=>{ const v=Number(document.getElementById("f_"+f.k).value); if(!isNaN(v)) S.progress[f.k]=v; });
+  const rs=document.getElementById("f_rampStart").value;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(rs)) S.settings.rampStart=rs;
+  S.updatedAt=stamp(); SOURCE="내가 입력";
+  renderAll(); save();
+});
+document.getElementById("btnReset").addEventListener("click",()=>{
+  Object.assign(S.progress, PUBLISHED.progress);
+  S.updatedAt=PUBLISHED.at; SOURCE="사이트";
+  renderInputs(); renderAll(); save();
+  flash("사이트 배포본 진도로 되돌렸다",true);
+});
+
+/* ---------------- URL 해시 상태 ---------------- */
+function encodeState(){
+  try{ return btoa(JSON.stringify({p:S.progress, r:S.settings.rampStart, t:S.updatedAt||PUBLISHED.at})); }catch(e){ return ""; }
+}
+function readHash(){
+  const h=location.hash.replace(/^#/,""); if(!h) return null;
+  try{ const o=JSON.parse(atob(h)); return o&&o.p?o:null; }catch(e){ return null; }
+}
+function pushHash(){
+  const e=encodeState(); if(e) history.replaceState(null,"","#"+e);
+}
+
+/* ---------------- 저장 (db → localStorage 폴백) ---------------- */
+let saveTimer=null;
+function flash(msg,ok){ const el=document.getElementById("saveState"); el.textContent=msg; el.className="saveState"+(ok?" ok":""); }
+function save(quiet){
+  const payload={v:SETTINGS_VERSION, progress:S.progress, settings:S.settings, checks:S.checks, dayBase:S.dayBase, updatedAt:S.updatedAt||stamp()};
+  try{ localStorage.setItem("plan-state",JSON.stringify(payload)); }catch(e){}
+  pushHash();
+  if(dbDoc){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{ dbDoc.set(payload).then(()=>flash("모든 기기에 저장됨",true)).catch(()=>flash("이 기기에만 저장됨")); },250);
+  } else if(!quiet) flash("이 기기에만 저장됨");
+}
+// 저장본에서 되살릴 설정은 사용자가 화면에서 고칠 수 있는 것뿐이다.
+// 교재 쪽수·속도·회독 기간은 항상 코드의 최신값을 쓴다 — 옛 저장본이 덮어써 표기가 깨지는 것을 막는다.
+const USER_SETTINGS = ["rampStart"];
+let SOURCE = "사이트";   // 지금 화면에 반영된 진도가 어디서 왔는지
+function apply(p, label){
+  if(!p) return;
+  if(p.progress) Object.assign(S.progress,p.progress);
+  if(p.settings && p.v === SETTINGS_VERSION){
+    for(const k of USER_SETTINGS) if(p.settings[k]!==undefined) S.settings[k]=p.settings[k];
+  }
+  if(p.checks) S.checks=p.checks;
+  if(p.dayBase) S.dayBase=p.dayBase;
+  S.updatedAt=p.updatedAt;
+  if(label) SOURCE=label;
+}
+// 후보 중 가장 최신인 것을 고른다.
+// 사이트를 새로 배포하면 PUBLISHED.at이 갱신되므로, 내가 입력한 것보다 나중이면 배포본이 이긴다.
+function pickLatest(cands){
+  let best=null;
+  for(const c of cands){ if(!c || !c.data) continue;
+    if(!best || ts(c.at) >= ts(best.at)) best=c; }
+  return best;
+}
+let LOCAL=null;
+try{ LOCAL=JSON.parse(localStorage.getItem("plan-state")); }catch(e){}
+const HASH=readHash();
+{
+  const pick=pickLatest([
+    {at:PUBLISHED.at, data:{v:SETTINGS_VERSION, progress:PUBLISHED.progress}, label:"사이트"},
+    (LOCAL && LOCAL.v===SETTINGS_VERSION) ? {at:LOCAL.updatedAt, data:LOCAL, label:"내가 입력"} : null,
+    HASH && {at:HASH.t, data:{v:SETTINGS_VERSION, progress:HASH.p, settings:HASH.r?{rampStart:HASH.r}:null}, label:"링크"}
+  ]);
+  if(pick) apply(pick.data, pick.label);
+  if(LOCAL && LOCAL.checks) S.checks=LOCAL.checks;   // 오늘 체크는 항상 이 기기 것
+  if(LOCAL && LOCAL.dayBase) S.dayBase=LOCAL.dayBase;
+}
+// 구 교재 기준으로 저장된 페이지 값이 남아 있으면 되돌린다
+(function clampPages(){
+  const st=S.settings;
+  for(const b of st.books){ const k=b.k+"Page";
+    if(S.progress[k]>b.end || S.progress[k]<0) S.progress[k]=DEFAULTS.progress[k]; }
+})();
+renderInputs(); renderRules(); renderAll(); pushHash();
+
+document.getElementById("btnLink").addEventListener("click",async()=>{
+  pushHash();
+  try{ await navigator.clipboard.writeText(location.href); flash("링크 복사됨 — 다른 기기에서 열면 이 진도로 시작한다",true); }
+  catch(e){ flash("복사 실패 — 주소창의 URL을 그대로 옮기면 된다"); }
+});
+
+(async()=>{
+  const hint=document.getElementById("syncHint");
+  if(typeof claude==="undefined" || !claude || typeof claude.use!=="function"){
+    hint.textContent="진도는 이 브라우저에 저장된다. 다른 기기로 옮기려면 «이 진도로 링크 복사»를 눌러 그 주소를 열면 된다.";
+    return;
+  }
+  hint.textContent="이 기기에만 저장 중 — 동기화 연결 시도 중…";
+  try{
+    DB=await claude.use("db");
+    if(!DB){ hint.textContent="동기화를 쓸 수 없어 이 기기에만 저장한다. 다른 기기에서는 진도를 다시 입력해야 한다."; return; }
+    dbDoc=DB.doc("state/main");
+    const snap=await dbDoc.get();
+    if(snap && snap.data){ apply(snap.data); renderInputs(); renderAll(); }
+    else { await dbDoc.set({v:SETTINGS_VERSION,progress:S.progress,settings:S.settings,checks:S.checks,updatedAt:iso(today())}); }
+    dbDoc.onSnapshot(s=>{ if(s&&s.data){ apply(s.data); renderInputs(); renderAll(); } });
+    hint.textContent="폰·PC 어디서 고쳐도 같이 반영된다.";
+  }catch(e){
+    hint.textContent="동기화 연결 실패 — 이 기기에만 저장한다.";
+  }
+})();
+</script>
